@@ -42,7 +42,7 @@ for(const form of contactForms)form.addEventListener('submit',async event=>{
  finally{button.disabled=false;button.textContent=await contactDelivery?'Send message ↗':'Compose email ↗';}
 });
 
-// Extrude the custom D outline with the reconstructed emblem's original material and motion.
+// Extrude the Damcraft logo with the reconstructed emblem's original material and motion.
 async function startHero(){
  const host=document.querySelector('.hero-visual');if(!host)return;
  let renderer;
@@ -58,10 +58,16 @@ async function startHero(){
   const blue=new THREE.PointLight(0x66aaff,8,400);blue.position.set(-80,-40,40);scene.add(blue);
   const warm=new THREE.PointLight(0xff6633,6,400);warm.position.set(40,-80,-40);scene.add(warm);
   const group=new THREE.Group();scene.add(group);
-  const svg=await fetch('/assets/hero-d-ribbon.svg').then(r=>r.text());const data=new SVGLoader().parse(svg);
+  const svg=await fetch(host.querySelector('.hero-fallback').src).then(r=>r.text());const data=new SVGLoader().parse(svg);
   const box=new THREE.Box3();for(const p of data.paths)for(const shape of SVGLoader.createShapes(p)){const g=new THREE.ExtrudeGeometry(shape,{depth:1,bevelEnabled:false});g.computeBoundingBox();box.union(g.boundingBox);g.dispose();}
   const center=new THREE.Vector3();box.getCenter(center);
-  data.paths.forEach((p,index)=>{const progress=index/Math.max(data.paths.length-1,1);const material=new THREE.MeshStandardMaterial({color:new THREE.Color().setHSL(.08+progress*.04,.08,.6+progress*.25),metalness:.98,roughness:.08,envMapIntensity:2.2});for(const shape of SVGLoader.createShapes(p)){const g=new THREE.ExtrudeGeometry(shape,{depth:14,curveSegments:64,bevelEnabled:true,bevelThickness:2,bevelSize:.6,bevelSegments:24});g.translate(-center.x,-center.y,-7);const mesh=new THREE.Mesh(g,material);mesh.scale.y=-1;group.add(mesh);}});
+  const material=new THREE.MeshStandardMaterial({color:new THREE.Color().setHSL(.08,.08,.6),metalness:.98,roughness:.08,envMapIntensity:2.2});
+  // Keep the bevel narrow enough to preserve the gaps in the lettering.
+  for(const path of data.paths)for(const shape of SVGLoader.createShapes(path)){
+   const geometry=new THREE.ExtrudeGeometry(shape,{depth:14,curveSegments:64,bevelEnabled:true,bevelThickness:2,bevelSize:.24,bevelSegments:24});
+   geometry.translate(-center.x,-center.y,-7);
+   const mesh=new THREE.Mesh(geometry,material);mesh.scale.y=-1;group.add(mesh);
+  }
   const bounds=new THREE.Box3().setFromObject(group),size=new THREE.Vector3(),mid=new THREE.Vector3();bounds.getSize(size);bounds.getCenter(mid);group.position.copy(mid).negate();
   const fit=()=>{const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;const angle=camera.fov*Math.PI/180;camera.position.z=Math.max(size.y/(Math.tan(angle/2)),size.x/(Math.tan(angle/2)*camera.aspect));camera.updateProjectionMatrix();renderer.setSize(w,h);};
   fit();new ResizeObserver(fit).observe(host);
