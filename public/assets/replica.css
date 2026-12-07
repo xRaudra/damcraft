@@ -30,3 +30,5 @@ a.bg-black:hover{background-color:#111!important;color:#fff!important}
 .motion-service-card [class*="bg-[#dfdfdf]/80"]{background-color:#f5f5f5!important;color:#151515!important}
 .motion-service-card span.underline{color:#fff;background-color:#111;box-shadow:0 0 0 3px #111}
 .hero-title .mst__placeholder{color:#151515;background-color:#f5f5f5;box-shadow:0 0 0 4px #f5f5f5}
+
+.home-services-grid{grid-template-columns:repeat(3,minmax(0,1fr))}

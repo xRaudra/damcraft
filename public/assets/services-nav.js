@@ -3,11 +3,9 @@
     ['brand-strategy', 'Brand Strategy', 6, '4b2d1f94-5d38-412b-b423-34f0018f9cbe.webp'],
     ['brand-identity', 'Brand Identity', 5, '838ae005-fc2e-43d6-a92b-3b43fa9c7398.webp'],
     ['user-experience-design', 'User Experience Design', 6, '85161894-b306-4744-8ff5-58426990d8d2.webp'],
-    ['visual-content', 'Visual Content', 3, 'ab339f08-0b2c-497e-a2fb-2650246adf99.png'],
     ['web-development', 'Web Development', 7, 'fa82836e-77f6-4774-98b0-42e10a035d07.webp'],
     ['ecommerce', 'eCommerce', 7, 'fc13a555-159b-4672-bb22-99bb3a99e823.webp'],
     ['web-mobile-applications', 'Web & Mobile Applications', 6, '876350ec-7829-42c2-a164-7a81695d4e2b.png'],
-    ['embedded-hardware', 'Embedded & Hardware', 5, '7e2e197d-c7d5-4a71-96ef-d81b13a46f96.webp'],
   ];
   const nav = document.querySelector('.replica-nav > nav');
   const servicesLink = nav?.querySelector('a[href="/services"]');
@@ -31,7 +29,7 @@
   panel.setAttribute('role', 'region');
   panel.setAttribute('aria-label', 'Services');
   panel.hidden = true;
-  panel.innerHTML = `<div class="services-column">${cards(services.slice(0, 4))}</div><div class="services-column">${cards(services.slice(4))}</div>`;
+  panel.innerHTML = `<div class="services-column">${cards(services.slice(0, 3))}</div><div class="services-column">${cards(services.slice(3))}</div>`;
   nav.classList.add('primary-nav');
   nav.replaceChildren(row, panel);
 
