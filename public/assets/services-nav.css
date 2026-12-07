@@ -1,4 +1,4 @@
-.replica-nav>nav.primary-nav{--services-expanded-height:min(calc(100svh - 28px),clamp(350px,30vw,600px));display:block;box-sizing:border-box;height:50px;padding:6px;overflow:hidden;background:rgba(25,25,25,.85);transition:height .3s cubic-bezier(.4,0,.2,1)}
+.replica-nav>nav.primary-nav{--services-expanded-height:min(calc(100svh - 28px),clamp(350px,30vw,600px));display:block;box-sizing:border-box;height:50px;padding:6px;overflow:hidden;transition:height .3s cubic-bezier(.4,0,.2,1)}
 .replica-nav>nav.primary-nav.services-open{height:var(--services-expanded-height)}
 .primary-nav-row{display:flex;align-items:center;gap:4px;height:38px;flex-shrink:0}
 .primary-nav-row>a,.services-nav-item{flex:1;min-width:0;height:38px;border-radius:9px}
