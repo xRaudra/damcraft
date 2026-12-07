@@ -11,11 +11,11 @@
 .services-column{display:flex;flex-direction:column;min-height:0;gap:6px}
 .primary-nav .services-card{display:flex;position:relative;isolation:isolate;flex:1 1 0;min-height:0;overflow:hidden;border-radius:8px;background:#ffffff0a;padding:10px;transition:flex-grow .3s ease,background .2s ease;opacity:1}
 .services-card::before{content:"";position:absolute;inset:0;z-index:-2;background-image:var(--service-image);background-position:center;background-size:cover;opacity:0;transition:opacity .55s ease}
-.services-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0008,#0002 70%);opacity:0;transition:opacity .4s}
+.services-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0009,transparent 65%);opacity:0;transition:opacity .4s}
 .primary-nav .services-card:hover,.primary-nav .services-card:focus-visible{flex-grow:2.8;background:#ffffff10;opacity:1}
 .services-card:hover::before,.services-card:focus-visible::before{opacity:1}
 .services-card:hover::after,.services-card:focus-visible::after{opacity:1}
-.services-card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:7px;width:100%}
+.services-card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:7px;width:100%;text-shadow:0 1px 4px #0009}
 .services-card-title{display:flex;align-items:flex-start;gap:7px;color:#eee;font:400 clamp(11px,1vw,15px)/1.35 HostGrotesk,Arial,sans-serif}
 .service-icon{display:block;flex-shrink:0;width:16px;height:16px;color:#aaa}
 .services-card-count{flex-shrink:0;color:#888;font:400 clamp(8px,.7vw,11px)/1.5 HostGrotesk,Arial,sans-serif;white-space:nowrap}
@@ -36,4 +36,3 @@
 /* Contrast-only colours; dropdown dimensions and hover expansion remain unchanged. */
 .services-card-count,.services-card:hover .services-card-count,.services-card:focus-visible .services-card-count{color:#ddd}
 .services-card-title{color:#fff}
-.services-card::after{background:#000d}
