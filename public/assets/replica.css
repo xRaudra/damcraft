@@ -24,8 +24,7 @@ footer{background-color:#080808!important}footer a,footer h3,footer .footer-deta
 [class*="bg-[#101010]"] .secondary-text{color:#bdbdbd!important}
 a[class*="bg-white/40"]{color:#151515!important;background-color:#f5f5f5!important}
 a.bg-black:hover{background-color:#111!important;color:#fff!important}
-/* Opaque colour directly behind photo labels keeps their contrast independent of the photograph. */
-.motion-service-card>div:has(>h3){background-color:#111;box-shadow:0 0 0 4px #111}
+.motion-service-card>div:has(>h3){text-shadow:0 1px 4px #000b}
 .motion-service-card h3,.motion-service-card [class*="text-white/70"]{color:#fff!important}
 .motion-service-card [class*="bg-[#dfdfdf]/80"]{background-color:#f5f5f5!important;color:#151515!important}
 .motion-service-card span.underline{color:#fff;background-color:#111;box-shadow:0 0 0 3px #111}
