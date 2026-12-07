@@ -15,6 +15,34 @@ if(location.pathname==='/'){
  if(first){const parent=first.parentNode;const group=document.createElement('div');group.className='replica-dark-zone';parent.insertBefore(group,first);let node=first;while(node){let next=node.nextSibling;group.appendChild(node);node=next;}}
 }
 
+const header = document.querySelector('.replica-nav');
+if (header) {
+  let frame = 0;
+  function updateNavSurface() {
+    frame = 0;
+    // Use the section behind the logo so both surfaces switch together.
+    const { left, top, width, height } = header.querySelector('.nav-logo').getBoundingClientRect();
+    const backdrop = document.elementsFromPoint(left + width / 2, top + height / 2)
+      .find(element => !header.contains(element) && !menu?.contains(element));
+    let dark = false;
+    for (let element = backdrop; element; element = element.parentElement) {
+      const channels = getComputedStyle(element).backgroundColor.match(/[\d.]+/g)?.map(Number);
+      if (!channels || (channels[3] ?? 1) < 0.5) continue;
+      const [red, green, blue] = channels;
+      dark = red * 0.2126 + green * 0.7152 + blue * 0.0722 < 64;
+      break;
+    }
+    header.classList.toggle('nav-over-dark', dark);
+  }
+  function queueNavSurface() {
+    if (!frame) frame = requestAnimationFrame(updateNavSurface);
+  }
+  updateNavSurface();
+  window.addEventListener('scroll', queueNavSurface, { passive: true });
+  window.addEventListener('resize', queueNavSurface);
+  new ResizeObserver(queueNavSurface).observe(document.body);
+}
+
 // Contact requests use the server when configured, with a direct email fallback.
 const contactForms=[...document.querySelectorAll('.contact-form')];
 document.querySelectorAll('.service-options button').forEach(button=>button.addEventListener('click',()=>button.setAttribute('aria-pressed',button.getAttribute('aria-pressed')!=='true'?'true':'false')));
