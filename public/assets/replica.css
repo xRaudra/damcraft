@@ -31,3 +31,27 @@ a.bg-black:hover{background-color:#111!important;color:#fff!important}
 .hero-title .mst__placeholder{color:#151515;background-color:#f5f5f5;box-shadow:0 0 0 4px #f5f5f5}
 
 .home-services-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+.footer-wordmark {
+  container-type: inline-size;
+  text-align: center;
+}
+
+.footer-wordmark > span {
+  display: block;
+  color: #171717;
+  font: 700 17cqw/.95 HostGrotesk, Arial, sans-serif;
+  letter-spacing: -.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@supports (background-clip: text) {
+  .footer-wordmark > span {
+    background-image: radial-gradient(circle clamp(70px, 17vw, 300px) at var(--spot-x, 50%) var(--spot-y, 50%), var(--spot-color, transparent), transparent 80%), linear-gradient(#1b1b1b, #121212);
+    background-clip: text;
+    color: transparent;
+  }
+
+  .footer-wordmark.has-spotlight { --spot-color: #484848; }
+}
