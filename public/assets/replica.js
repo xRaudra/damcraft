@@ -106,3 +106,14 @@ async function startHero(){
  }catch(error){renderer?.dispose();host.classList.remove('rendered');host.classList.add('fallback');console.info('Using the SVG emblem fallback because WebGL is unavailable.');}
 }
 startHero();
+
+for (const wordmark of document.querySelectorAll('.footer-wordmark')) {
+  wordmark.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch') return;
+    const bounds = wordmark.getBoundingClientRect();
+    wordmark.style.setProperty('--spot-x', `${event.clientX - bounds.left}px`);
+    wordmark.style.setProperty('--spot-y', `${event.clientY - bounds.top}px`);
+    wordmark.classList.add('has-spotlight');
+  });
+  wordmark.addEventListener('pointerleave', () => wordmark.classList.remove('has-spotlight'));
+}
