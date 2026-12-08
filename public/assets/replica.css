@@ -66,7 +66,7 @@ a.bg-black:hover{background-color:#111!important;color:#fff!important}
   background: #151515;
   color: white;
 }
-.contact-trigger svg { width: 26px; height: 24px; }
+.contact-trigger svg { width: 30px; height: 21px; }
 .contact-trigger:focus-visible, .contact-drawer-close:focus-visible { outline: 2px solid white; outline-offset: 3px; }
 
 .contact-drawer {
@@ -106,7 +106,7 @@ html:has(.contact-drawer[open]) { overflow: hidden; }
 .contact-drawer .service-options button { text-align: left; }
 .contact-drawer .submit-contact { justify-self: start; }
 .contact-drawer .contact-form .contact-email { margin-top: 0; }
-.contact-drawer-content a { text-decoration: underline; }
+.contact-drawer .contact-email a { text-decoration: underline; }
 
 @media (min-width: 768px) { .contact-trigger + .menu-toggle { display: none; } }
 @media (max-width: 767px) {
