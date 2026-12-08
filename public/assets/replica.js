@@ -90,7 +90,7 @@ if (toggle && typeof HTMLDialogElement !== 'undefined') {
   trigger.setAttribute('aria-label', 'Open contact form');
   trigger.setAttribute('aria-haspopup', 'dialog');
   trigger.setAttribute('aria-controls', 'contact-drawer');
-  trigger.innerHTML = '<svg viewBox="0 0 32 26" aria-hidden="true"><path d="M3 3H29V23H3ZM4 4l12 10L28 4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-dasharray=".01 3.4"/></svg>';
+  trigger.innerHTML = '<svg viewBox="0 0 28 19" aria-hidden="true"><path d="M5 2h.01M8 2h.01M11 2h.01M14 2h.01M17 2h.01M20 2h.01M2 5h.01M5 5h.01M8 5h.01M11 5h.01M17 5h.01M20 5h.01M23 5h.01M26 5h.01M2 8h.01M5 8h.01M11 8h.01M14 8h.01M17 8h.01M23 8h.01M26 8h.01M2 11h.01M5 11h.01M8 11h.01M14 11h.01M20 11h.01M23 11h.01M26 11h.01M2 14h.01M5 14h.01M8 14h.01M11 14h.01M14 14h.01M17 14h.01M20 14h.01M23 14h.01M26 14h.01M2 17h.01M5 17h.01M8 17h.01M11 17h.01M14 17h.01M17 17h.01M20 17h.01M23 17h.01M26 17h.01" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round"/></svg>';
   const drawer = document.createElement('dialog');
   drawer.id = 'contact-drawer';
   drawer.className = 'contact-drawer';
@@ -98,8 +98,19 @@ if (toggle && typeof HTMLDialogElement !== 'undefined') {
   drawer.innerHTML = `<div class="contact-drawer-heading">
     <h2 id="contact-drawer-title">Ready to <span>get started?</span></h2>
     <button type="button" class="contact-drawer-close" aria-label="Close contact form" autofocus>×</button>
-  </div><div class="contact-drawer-content"></div>`;
-  const content = drawer.querySelector('.contact-drawer-content');
+  </div><form class="contact-form" action="/api/contact" method="post">
+      <label>Your name<input name="name" autocomplete="name" maxlength="200" required=""></label>
+      <label>Email address<input name="email" type="email" autocomplete="email" maxlength="200" required=""></label>
+      <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="50"></label>
+      <label>Tell us about your project<textarea name="message" rows="5" maxlength="5000" required=""></textarea></label>
+      <fieldset class="service-options"><legend>What can we help with?</legend><button type="button" aria-pressed="false">Brand Strategy</button><button type="button" aria-pressed="false">Brand Identity</button><button type="button" aria-pressed="false">User Experience Design</button><button type="button" aria-pressed="false">Web Development</button><button type="button" aria-pressed="false">eCommerce</button><button type="button" aria-pressed="false">Web &amp; Mobile Applications</button></fieldset>
+      <div class="form-honeypot" aria-hidden="true">
+      <label>Website<input name="_hp_website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="submit-contact" type="submit">Send message <span aria-hidden="true">↗</span></button>
+      <p class="form-message" role="status" aria-live="polite"></p>
+      <p class="contact-email">Prefer email? <a href="mailto:hello@damcraft.com">hello@damcraft.com</a></p>
+      </form>`;
+  const form = drawer.querySelector('.contact-form');
   drawer.querySelector('.contact-drawer-close').addEventListener('click', () => drawer.close());
   drawer.addEventListener('close', () => trigger.focus({ preventScroll: true }));
   drawer.addEventListener('click', event => {
@@ -109,26 +120,8 @@ if (toggle && typeof HTMLDialogElement !== 'undefined') {
         event.clientY < bounds.top || event.clientY > bounds.bottom) drawer.close();
   });
 
-  let loading = false;
-  trigger.addEventListener('click', async () => {
-    drawer.showModal();
-    if (loading || content.querySelector('.contact-form')) return;
-    loading = true;
-    content.innerHTML = '<p role="status">Loading contact form…</p>';
-    try {
-      const response = await fetch('/contact', { signal: AbortSignal.timeout(5000) });
-      if (!response.ok) throw new Error('Unable to load the contact page');
-      const page = new DOMParser().parseFromString(await response.text(), 'text/html');
-      const form = page.querySelector('.contact-form');
-      if (!form) throw new Error('Contact form missing');
-      content.replaceChildren(form);
-      initializeContactForm(form);
-    } catch {
-      content.innerHTML = '<p role="status">The form couldn’t load. <a href="/contact">Open the contact page</a>.</p>';
-    } finally {
-      loading = false;
-    }
-  });
+  trigger.addEventListener('click', () => initializeContactForm(form), { once: true });
+  trigger.addEventListener('click', () => drawer.showModal());
 
   document.body.append(drawer);
   toggle.before(trigger);
