@@ -99,10 +99,10 @@ if (toggle && typeof HTMLDialogElement !== 'undefined') {
     <h2 id="contact-drawer-title">Ready to <span>get started?</span></h2>
     <button type="button" class="contact-drawer-close" aria-label="Close contact form" autofocus>×</button>
   </div><form class="contact-form" action="/api/contact" method="post">
-      <label>Your name<input name="name" autocomplete="name" maxlength="200" required=""></label>
-      <label>Email address<input name="email" type="email" autocomplete="email" maxlength="200" required=""></label>
-      <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="50"></label>
-      <label>Tell us about your project<textarea name="message" rows="5" maxlength="5000" required=""></textarea></label>
+      <label class="drawer-field"><input placeholder=" " name="name" autocomplete="name" maxlength="200" required=""><span>Your name</span></label>
+      <label class="drawer-field"><input placeholder=" " name="email" type="email" autocomplete="email" maxlength="200" required=""><span>Email address</span></label>
+      <label class="drawer-field"><input placeholder=" " name="phone" type="tel" autocomplete="tel" maxlength="50"><span>Phone (optional)</span></label>
+      <label class="drawer-field"><textarea placeholder=" " name="message" rows="5" maxlength="5000" required=""></textarea><span>Tell us about your project</span></label>
       <fieldset class="service-options"><legend>What can we help with?</legend><button type="button" aria-pressed="false">Brand Strategy</button><button type="button" aria-pressed="false">Brand Identity</button><button type="button" aria-pressed="false">User Experience Design</button><button type="button" aria-pressed="false">Web Development</button><button type="button" aria-pressed="false">eCommerce</button><button type="button" aria-pressed="false">Web &amp; Mobile Applications</button></fieldset>
       <div class="form-honeypot" aria-hidden="true">
       <label>Website<input name="_hp_website" tabindex="-1" autocomplete="off"></label></div>

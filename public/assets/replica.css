@@ -100,7 +100,31 @@ html:has(.contact-drawer[open]) { overflow: hidden; }
 .contact-drawer .contact-form > * { grid-column: 1 / -1; min-width: 0; }
 .contact-drawer .contact-form > label:nth-child(-n+2) { grid-column: auto; }
 .contact-drawer .contact-form label { margin: 0; color: #ccc; font-size: 12px; line-height: 1.2; }
-.contact-drawer .contact-form :is(input, textarea) { border: 1px solid #555; border-radius: 9px; margin-top: 4px; padding: 8px 10px; font-size: 16px; }
+.contact-drawer .drawer-field { position: relative; }
+.contact-drawer .drawer-field > span {
+  position: absolute;
+  inset-inline-start: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ccc;
+  font-size: clamp(13px, 1vw, 18px);
+  pointer-events: none;
+}
+.contact-drawer .drawer-field:has(textarea) > span { top: 11px; transform: none; }
+.contact-drawer .drawer-field :is(input, textarea):is(:focus, :not(:placeholder-shown)) + span {
+  top: 4px;
+  transform: none;
+  font-size: 10px;
+}
+.contact-drawer .drawer-field :is(input, textarea) {
+  border: 1px solid #555;
+  border-radius: 9px;
+  margin: 0;
+  padding: 15px 12px 2px;
+  font-size: 16px;
+  line-height: 1.1;
+}
+.contact-drawer .drawer-field textarea { padding-top: 20px; padding-bottom: 7px; }
 .contact-drawer .contact-form input { height: clamp(36px, 5.6dvh, 56px); }
 .contact-drawer .contact-form textarea { height: clamp(55px, 16dvh, 165px); min-height: 0; }
 .contact-drawer .contact-form :is(input, textarea):focus { border-color: white; }
@@ -156,7 +180,7 @@ html:has(.contact-drawer[open]) { overflow: hidden; }
 @media (min-width: 900px) {
   .contact-drawer {
     width: clamp(460px, 45vw, 960px);
-    padding-inline: clamp(24px, 2vw, 42px);
+    padding-inline: clamp(36px, 2.45vw, 50px);
   }
 }
 
