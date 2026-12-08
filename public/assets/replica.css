@@ -152,3 +152,42 @@ html:has(.contact-drawer[open]) { overflow: hidden; }
   .contact-trigger + .menu-toggle { margin-left: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .contact-drawer[open] { animation: none; } }
+
+@media (min-width: 900px) {
+  .contact-drawer {
+    width: clamp(460px, 45vw, 960px);
+    padding-inline: clamp(24px, 2vw, 42px);
+  }
+}
+
+@media (min-width: 900px) and (min-height: 681px) {
+  .contact-drawer[open] {
+    display: flex;
+    flex-direction: column;
+    height: calc(100dvh - 24px);
+    padding-block: clamp(24px, 2.8dvh, 36px);
+  }
+  .contact-drawer-heading { flex: none; }
+  .contact-drawer-heading h2 { font-size: clamp(32px, 2.5vw, 52px); }
+
+  .contact-drawer .contact-form {
+    flex: 1 0 auto;
+    grid-template-rows: auto auto minmax(76px, 1fr);
+  }
+  .contact-drawer .contact-form > label:nth-child(4) {
+    display: flex;
+    flex-direction: column;
+  }
+  .contact-drawer .contact-form textarea {
+    flex: 1;
+    height: auto;
+    resize: none;
+  }
+  .contact-drawer .contact-form .service-options button {
+    font-size: clamp(13px, .9vw, 17px);
+  }
+  .contact-drawer .contact-form .submit-contact {
+    min-height: clamp(44px, 5.6dvh, 62px);
+    font-size: clamp(14px, 1vw, 18px);
+  }
+}
