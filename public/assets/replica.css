@@ -71,11 +71,12 @@ a.bg-black:hover{background-color:#111!important;color:#fff!important}
 
 .contact-drawer {
   position: fixed;
-  inset: 12px 12px 12px auto;
+  --drawer-gutter: 12px;
+  inset: var(--drawer-gutter) var(--drawer-gutter) var(--drawer-gutter) auto;
   box-sizing: border-box;
-  width: min(864px, calc(100vw - 24px));
+  width: min(864px, calc(100vw - 2 * var(--drawer-gutter)));
   max-width: none;
-  max-height: calc(100dvh - 24px);
+  max-height: calc(100dvh - 2 * var(--drawer-gutter));
   margin: 0;
   padding: clamp(12px, 4dvh, 38px) clamp(12px, 4vw, 38px);
   overflow: auto;
@@ -88,9 +89,9 @@ a.bg-black:hover{background-color:#111!important;color:#fff!important}
   color-scheme: dark;
 }
 .contact-drawer[open] { animation: contact-drawer-enter .32s ease-out; }
-.contact-drawer::backdrop { background: #0008; backdrop-filter: blur(5px); }
+.contact-drawer::backdrop { background: rgb(0 0 0 / 32%); backdrop-filter: blur(clamp(8px, .8vw, 16px)); }
 html:has(.contact-drawer[open]) { overflow: hidden; }
-@keyframes contact-drawer-enter { from { transform: translateX(calc(100% + 12px)); } }
+@keyframes contact-drawer-enter { from { transform: translateX(calc(100% + var(--drawer-gutter))); } }
 
 .contact-drawer-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: clamp(10px, 2.5dvh, 26px); }
 .contact-drawer-heading h2 { max-width: 12ch; font-size: clamp(27px, 5dvh, 48px); line-height: 1; font-weight: 400; margin: 0; }
@@ -179,8 +180,9 @@ html:has(.contact-drawer[open]) { overflow: hidden; }
 
 @media (min-width: 900px) {
   .contact-drawer {
+    --drawer-gutter: clamp(12px, .9vw, 20px);
     width: clamp(460px, 45vw, 960px);
-    padding-inline: clamp(36px, 2.45vw, 50px);
+    padding-inline: clamp(24px, 2vw, 42px);
   }
 }
 
@@ -188,7 +190,7 @@ html:has(.contact-drawer[open]) { overflow: hidden; }
   .contact-drawer[open] {
     display: flex;
     flex-direction: column;
-    height: calc(100dvh - 24px);
+    height: calc(100dvh - 2 * var(--drawer-gutter));
     padding-block: clamp(24px, 2.8dvh, 36px);
   }
   .contact-drawer-heading { flex: none; }
