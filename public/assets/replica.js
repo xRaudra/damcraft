@@ -44,31 +44,95 @@ if (header) {
 }
 
 // Contact requests use the server when configured, with a direct email fallback.
-const contactForms=[...document.querySelectorAll('.contact-form')];
-document.querySelectorAll('.service-options button').forEach(button=>button.addEventListener('click',()=>button.setAttribute('aria-pressed',button.getAttribute('aria-pressed')!=='true'?'true':'false')));
-const contactDelivery=contactForms.length?fetch('/api/contact',{signal:AbortSignal.timeout(5000)}).then(r=>r.ok?r.json():null).then(data=>Boolean(data?.available)).catch(()=>false):Promise.resolve(false);
-contactDelivery.then(available=>contactForms.forEach(form=>{if(!available){form.querySelector('[type=submit]').textContent='Compose email ↗';form.querySelector('.form-message').textContent='Opens your email app.';}}));
-for(const form of contactForms)form.addEventListener('submit',async event=>{
- event.preventDefault();if(!form.reportValidity())return;
- const button=form.querySelector('[type=submit]'),status=form.querySelector('.form-message');if(button.disabled)return;
- const data=new FormData(form);const services=[...form.querySelectorAll('[aria-pressed=true]')].map(b=>b.textContent.trim());
- const payload={name:data.get('name'),email:data.get('email'),phone:data.get('phone'),message:data.get('message'),_hp_website:data.get('_hp_website'),services};
- button.disabled=true;
- try{
-  const available=await contactDelivery;
-  if(!available){
-   const body=`Name: ${payload.name}\nEmail: ${payload.email}\nPhone: ${payload.phone||'Not provided'}\nServices: ${services.join(', ')||'Not selected'}\n\n${payload.message}`;
-   window.location.href='mailto:hello@damcraft.com?subject='+encodeURIComponent('Project inquiry — '+payload.name)+'&body='+encodeURIComponent(body);
-   status.textContent='Your email draft is ready in your email app.';
-  }else{
-   button.textContent='Sending…';status.textContent='';
-   const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)});
-   const result=await response.json();if(!response.ok)throw new Error(result.error||'We couldn’t send your message. Please email hello@damcraft.com.');
-   status.textContent='Thanks — your message has been sent.';form.reset();form.querySelectorAll('[aria-pressed=true]').forEach(b=>b.setAttribute('aria-pressed','false'));
-  }
- }catch(error){status.textContent=error.message||'Please email hello@damcraft.com directly.';}
- finally{button.disabled=false;button.textContent=await contactDelivery?'Send message ↗':'Compose email ↗';}
-});
+let contactDelivery;
+function initializeContactForm(form) {
+  form.querySelectorAll('.service-options button').forEach(button => {
+    button.addEventListener('click', () => button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true')));
+  });
+  contactDelivery ??= fetch('/api/contact', { signal: AbortSignal.timeout(5000) })
+    .then(response => response.ok ? response.json() : null)
+    .then(data => Boolean(data?.available))
+    .catch(() => false);
+  contactDelivery.then(available => {
+    if (available) return;
+    form.querySelector('[type=submit]').textContent = 'Compose email ↗';
+    form.querySelector('.form-message').textContent = 'Opens your email app.';
+  });
+  form.addEventListener('submit',async event=>{
+   event.preventDefault();if(!form.reportValidity())return;
+   const button=form.querySelector('[type=submit]'),status=form.querySelector('.form-message');if(button.disabled)return;
+   const data=new FormData(form);const services=[...form.querySelectorAll('[aria-pressed=true]')].map(b=>b.textContent.trim());
+   const payload={name:data.get('name'),email:data.get('email'),phone:data.get('phone'),message:data.get('message'),_hp_website:data.get('_hp_website'),services};
+   button.disabled=true;
+   try{
+    const available=await contactDelivery;
+    if(!available){
+     const body=`Name: ${payload.name}\nEmail: ${payload.email}\nPhone: ${payload.phone||'Not provided'}\nServices: ${services.join(', ')||'Not selected'}\n\n${payload.message}`;
+     window.location.href='mailto:hello@damcraft.com?subject='+encodeURIComponent('Project inquiry — '+payload.name)+'&body='+encodeURIComponent(body);
+     status.textContent='Your email draft is ready in your email app.';
+    }else{
+     button.textContent='Sending…';status.textContent='';
+     const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)});
+     const result=await response.json();if(!response.ok)throw new Error(result.error||'We couldn’t send your message. Please email hello@damcraft.com.');
+     status.textContent='Thanks — your message has been sent.';form.reset();form.querySelectorAll('[aria-pressed=true]').forEach(b=>b.setAttribute('aria-pressed','false'));
+    }
+   }catch(error){status.textContent=error.message||'Please email hello@damcraft.com directly.';}
+   finally{button.disabled=false;button.textContent=await contactDelivery?'Send message ↗':'Compose email ↗';}
+  });
+}
+
+document.querySelectorAll('.contact-form').forEach(initializeContactForm);
+
+if (toggle && typeof HTMLDialogElement !== 'undefined') {
+  const trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.className = 'contact-trigger';
+  trigger.setAttribute('aria-label', 'Open contact form');
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  trigger.setAttribute('aria-controls', 'contact-drawer');
+  trigger.innerHTML = '<svg viewBox="0 0 32 26" aria-hidden="true"><path d="M3 3H29V23H3ZM4 4l12 10L28 4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-dasharray=".01 3.4"/></svg>';
+  const drawer = document.createElement('dialog');
+  drawer.id = 'contact-drawer';
+  drawer.className = 'contact-drawer';
+  drawer.setAttribute('aria-labelledby', 'contact-drawer-title');
+  drawer.innerHTML = `<div class="contact-drawer-heading">
+    <h2 id="contact-drawer-title">Ready to <span>get started?</span></h2>
+    <button type="button" class="contact-drawer-close" aria-label="Close contact form" autofocus>×</button>
+  </div><div class="contact-drawer-content"></div>`;
+  const content = drawer.querySelector('.contact-drawer-content');
+  drawer.querySelector('.contact-drawer-close').addEventListener('click', () => drawer.close());
+  drawer.addEventListener('close', () => trigger.focus({ preventScroll: true }));
+  drawer.addEventListener('click', event => {
+    if (event.target !== drawer) return;
+    const bounds = drawer.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) drawer.close();
+  });
+
+  let loading = false;
+  trigger.addEventListener('click', async () => {
+    drawer.showModal();
+    if (loading || content.querySelector('.contact-form')) return;
+    loading = true;
+    content.innerHTML = '<p role="status">Loading contact form…</p>';
+    try {
+      const response = await fetch('/contact', { signal: AbortSignal.timeout(5000) });
+      if (!response.ok) throw new Error('Unable to load the contact page');
+      const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+      const form = page.querySelector('.contact-form');
+      if (!form) throw new Error('Contact form missing');
+      content.replaceChildren(form);
+      initializeContactForm(form);
+    } catch {
+      content.innerHTML = '<p role="status">The form couldn’t load. <a href="/contact">Open the contact page</a>.</p>';
+    } finally {
+      loading = false;
+    }
+  });
+
+  document.body.append(drawer);
+  toggle.before(trigger);
+}
 
 // Extrude the Damcraft logo with the reconstructed emblem's original material and motion.
 async function startHero(){
